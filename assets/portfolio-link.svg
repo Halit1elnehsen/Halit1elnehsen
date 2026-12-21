@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="91" viewBox="0 0 490 91" role="img" aria-labelledby="title"><title id="title">Portfolyo</title><style>text{font-family:Consolas,"DejaVu Sans Mono",monospace}
+.pixel{animation:assemble 22s linear infinite;animation-fill-mode:both}
+@keyframes assemble{0%,2%{opacity:0}9%,86%{opacity:1}93%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pixel{animation:none;opacity:1}}</style><rect x="0" y="0" width="490" height="91" rx="10" fill="#0d1117"/><rect x=".5" y=".5" width="489" height="90" rx="10" fill="none" stroke="#2b2027"/><g class="pixel" style="animation-delay:0.20s"><text x="26" y="48" fill="#ff493f" font-size="31" font-weight="400" text-anchor="start">↗</text><text x="71" y="41" fill="#f0f3f6" font-size="18" font-weight="700" text-anchor="start">Portfolyo</text><text x="71" y="65" fill="#a6afba" font-size="12" font-weight="400" text-anchor="start">halidenehsen.netlify.app</text></g></svg>

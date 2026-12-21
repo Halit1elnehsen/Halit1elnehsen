@@ -8,21 +8,27 @@ GitHub, kullanıcı adıyla aynı adı taşıyan herkese açık bir depodaki `RE
 
 1. `assets/hero.gif`: portre ve ismin kareler halinde belirdiği, arada uzun duraklama bulunan animasyon.
 2. `assets/hero.png`: hareket azaltma tercihine uygun sabit sürüm.
-3. `assets/about.svg`, `stack.svg`: metin ve karelerden oluşan keskin vektör paneller.
-4. `assets/stats.svg`, `languages.svg`, `activity.svg`: gerçek GitHub verilerinden üretilen paneller.
-5. Dört proje kartı README içindeki gerçek depo bağlantılarına gider.
+3. `assets/about.svg`: gerçek commit kimlikleri ve tarihleriyle Git grafiği biçiminde tanıtım.
+4. `assets/stack.svg`: iki sırada 12 teknoloji logosu.
+5. `assets/metrics.svg`: solda beş kare sütun, sağda 100 karelik dil dağılımı.
+6. `assets/activity.svg`: solda katkı takvimi, sağda toplam katkı ve seri bilgileri.
+7. Dört hareketli proje kartı, iki bağlantı düğmesi ve kareli terminal kapanışı.
 
-GitHub README içinde JavaScript çalışmaz. Hareket, GIF görselinin içinde hazırlanır. Böylece animasyon için tarayıcıda kod çalıştırılması gerekmez. SVG panellerde metin ve basit şekiller bulunur; haricî görsel ya da script kullanılmaz. Hareketi azaltma tercihi olan ziyaretçiye sabit PNG sunulur.
+GitHub README içinde JavaScript çalışmaz. Başlık hareketi GIF ile, alt bölümlerin hareketi ise SVG içine gömülü CSS `@keyframes` ile hazırlanır. Kareler gecikmeli görünür, bir süre okunaklı kalır ve tekrar dağılır. Döngü 22 saniyedir. SVG dosyaları kendi içinde tamamdır; haricî resim veya script yüklemez. Hareketi azaltma tercihi olan ziyaretçiye başlıkta sabit PNG sunulur; alt panellerde `prefers-reduced-motion` animasyonu durdurur.
 
 ## Günlük veriler
 
-`scripts/update_profile.py` standart Python kütüphanesiyle GitHub GraphQL API'den herkese açık depoları, yıldızları, takipçi sayısını ve katkı takvimini alır. Veriye ulaşılamazsa işlem hata verir; son doğru görseller korunur. Dil dağılımı fork olmayan, herkese açık depolardaki kod baytlarından hesaplanır. Bu profil deposu dağılıma ve proje yıldız sayılarına katılmaz. Kod boyutu bir yetkinlik puanı değildir. Takvim, GitHub'ın döndürdüğü katkı sayılarıdır; özel depo içerikleri sorgulanmaz.
+`scripts/update_profile.py` standart Python kütüphanesiyle GitHub GraphQL API'den herkese açık depoları, yıldızları, commit kimliklerini ve son 12 aylık commit/PR/issue katkı sayılarını alır. `scripts/render_sections.py` bunları hareketli SVG dosyalarına dönüştürür. Veriye ulaşılamazsa işlem hata verir; son doğru görseller korunur. Dil dağılımı fork olmayan, herkese açık depolardaki kod baytlarından hesaplanır. Bu profil deposu dağılıma ve proje yıldız sayılarına katılmaz. Kod boyutu bir yetkinlik puanı değildir. İstatistik sütunlarının yüksekliği açıkça belirtilen logaritmik ölçeği kullanır; üstlerindeki sayılar tam değerlerdir. Sıfır değerinde sütun çizilmez.
+
+Takvim, GitHub'ın döndürdüğü günlük katkılardır; özel depo içerikleri sorgulanmaz. Güncel seri, son takvim gününden geriye doğru kesintisiz katkı günlerinin sayısıdır. Bugün katkı yoksa dün kontrol edilir. En uzun seri yalnızca gösterilen son 12 ay içinde hesaplanır. Kareler katkı yoğunluğunu gösterir.
+
+Teknoloji ikonları, MIT lisanslı [Devicon](https://github.com/devicons/devicon) projesinden alınmıştır. Kaynak revizyonu ve lisans `assets/icons/` altında saklanır. Logolar SVG panellerine doğrudan gömülür.
 
 GitHub Actions her gün 06:23 UTC civarında panelleri yeniler. Zamanlanmış işler GitHub yoğunluğuna göre gecikebilir. `Actions → Update profile data → Run workflow` ile elle de çalıştırılabilir. İş akışı yalnızca bu depoya yazma izni kullanır; kişisel erişim anahtarı gerektirmez. Uzun süre etkinlik olmayan depolarda GitHub zamanlanmış işleri durdurabilir; bu durumda Actions ekranından yeniden etkinleştirilebilir.
 
 ## Değiştirmek için
 
-- Tanıtım ve teknoloji metinleri: `scripts/update_profile.py` içindeki `items` ve `stack` alanları.
+- Tanıtım ve teknoloji metinleri: `scripts/render_sections.py` içindeki `summaries` ve `logos` alanları.
 - Proje kartları: aynı dosyadaki `projects` listesi ve README bağlantıları.
 - Portfolyo bağlantısı: `README.md`.
 - Yerelde verileri yenilemek: GitHub CLI ile oturum açtıktan sonra `python scripts/update_profile.py`.

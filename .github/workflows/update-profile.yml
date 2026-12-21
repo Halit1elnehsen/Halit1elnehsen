@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Verify streak calculation
+        run: python3 -m unittest discover -s tests
       - name: Render public GitHub data
         env:
           GH_TOKEN: ${{ github.token }}
